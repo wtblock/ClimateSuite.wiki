@@ -50,4 +50,15 @@ are **not used** by Climate Suite.
 
 ![Temperature Files](<images/Temperature Files.png>)
 
+The screen shot is Windows File Explorer showing the data after being downloaded. The extension of `.tar.gz` refers to a file type of Compressed Archive Folder and it is necessary to extract the folders we are going to use. In this example, the raw data files are selected for each of the temperatures. They need to be selected one at a time and extracted by right clicking and selecting the `Extract All...` option from the context menu.
+
+![Extraction Menu](<images/Extraction Menu.png>)
+
+This will launch the `Extract Archive Dialog` shown below:
+
+![Extract Archive Dialog](<images/Extract Archive.png>)
+
+After pressing the Extract button, a progress dialog will be displayed, and the files will be exported to the folder shown in the Extract Archive Dialog which defaults to the same name as the archive minus the extensions. Inside of that folder is a subfolder that reflects the version of the data downloaded and it contains the data files that were extracted:
+
+
 
