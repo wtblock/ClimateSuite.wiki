@@ -48,6 +48,6 @@ USHCN precipitation archives:
 
 are **not used** by Climate Suite.
 
-![alt](images/Temperature_Files.png)
+![Temperature Files](<images/Temperature Files.png>)
 
 
