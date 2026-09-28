@@ -60,7 +60,7 @@ Selecting **Extract All…** opens the **Extract Archive** dialog:
 
 After pressing **Extract**, Windows displays a progress dialog and unpacks the archive into the folder shown in the dialog. By default, Windows creates a folder with the same name as the archive (minus the extensions). Inside that folder is a subfolder containing the actual data files. The subfolder name reflects the version of the dataset that was downloaded.
 
-![Extracted Files](<images/Extracted File.png>)
+![Extracted Files](<images/Extracted Files.png>)
 
 As shown in the bottom-left corner of File Explorer, this folder contains **1,218 files**, each representing the average temperature record for one of the 1,218 climate stations in the continental United States. Opening any of these files in Notepad displays the raw station data:
 
