@@ -70,6 +70,12 @@ As shown in the bottom-left corner of File Explorer, this folder contains **1,21
 
 After extracting the other two archives (maximum and minimum temperatures), you will have **three folders of raw data**, each containing **1,218 text files**, for a total of **3,654 files**. Together, these represent the maximum, minimum, and average temperature records for each station across the entire period of observation.
 
+### Video
+
+Watch the demonstration on YouTube:
+
+[![Video Thumbnail](https://img.youtube.com/vi/cc1WddqmdMk/0.jpg)](https://youtu.be/cc1WddqmdMk)
+
 ### Conclusion
 
 Seeing the sheer number of files—and the raw station data inside each one—makes it clear why the Climate Suite exists. Working directly with thousands of individual text files is tedious and error‑prone. The next page explains how to transform all of this downloaded data into a relational database, giving you a fast, structured way to explore, display, and export the information in many different formats.
