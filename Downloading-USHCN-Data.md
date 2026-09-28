@@ -46,9 +46,11 @@ USHCN precipitation archives:
 - `ushcn.prcp.latest.raw.tar.gz`
 - `ushcn.prcp.latest.FLs.52j.tar.gz`
 
-are **not used** by Climate Suite.
+are **not used** by Climate Suite. 
 
 ![Temperature Files](<images/Temperature Files.png>)
+
+In addition to the temperature files is the text file (ushcn-v2.5-stations.txt) that contains the station metadata and that file needs to be downloaded as well.
 
 The screenshot below shows Windows File Explorer after downloading the USHCN data files. Each file uses the `.tar.gz` extension, which indicates a **compressed archive**. These archives must be extracted before the data can be used. In this example, the raw data files for each temperature type are selected. Each archive must be extracted individually by right‑clicking the file and choosing **Extract All…** from the context menu.
 
@@ -67,3 +69,7 @@ As shown in the bottom-left corner of File Explorer, this folder contains **1,21
 ![Notepad Data View](<images/Notepad Data View.png>)
 
 After extracting the other two archives (maximum and minimum temperatures), you will have **three folders of raw data**, each containing **1,218 text files**, for a total of **3,654 files**. Together, these represent the maximum, minimum, and average temperature records for each station across the entire period of observation.
+
+### Conclusion
+
+Seeing the sheer number of files—and the raw station data inside each one—makes it clear why the Climate Suite exists. Working directly with thousands of individual text files is tedious and error‑prone. The next page explains how to transform all of this downloaded data into a relational database, giving you a fast, structured way to explore, display, and export the information in many different formats.
