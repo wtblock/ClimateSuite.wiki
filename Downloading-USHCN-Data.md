@@ -74,7 +74,7 @@ After extracting the other two archives (maximum and minimum temperatures), you 
 
 Watch the demonstration on YouTube:
 
-[![Video Thumbnail](https://img.youtube.com/vi/cc1WddqmdMk/0.jpg)](https://youtu.be/cc1WddqmdMk)
+[![Video Thumbnail](https://img.youtube.com/vi/AdCsyUhw8uc/0.jpg)](https://youtu.be/AdCsyUhw8uc)
 
 ### Conclusion
 
