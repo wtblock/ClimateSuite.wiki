@@ -161,7 +161,7 @@ Climate Explorer includes a full map-rendering engine based on station GPS coord
 
 These features make Climate Explorer both a visualization tool and a geographic navigation interface for climate data.
 
-## Video Demonstration
+### Video Demonstration
 
 A short YouTube video provides a quick walkthrough of Climate Explorer, showing how to navigate the database, view maps, generate graphs, and create documents. It’s the fastest way to see the core features in action before exploring on your own.
 
