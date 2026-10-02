@@ -33,5 +33,10 @@ The software is available on GitHub:
 
 ![](<images/GitHub Home Screen.png>)
 
-On the bottom right of the screen shot, is a link to the Climate Suite repository. 
+On the bottom right of the screen shot, is a link to the Climate Suite repository. Click on the link and the following page will be displayed:
+
+![](<images/GitHub Climate Suite.png>)
+
+On the left side of the page are folders of the original source code for the applications in the Climate Suite. On the right hand side of the page is a block labeled **Releases** and right below that label is a link to the Climate Suite release. Clicking on that link takes you to this page:
+
 
