@@ -11,9 +11,9 @@ Together they provide a complete workflow for importing, validating, querying, a
 
 ### Data Sources (3,655 files total)
 1. **ushcn-v2.5-stations.txt** — Metadata for all **1218 stations**  
-2. **1218 × *.tmax files** — Maximum monthly temperatures  
-3. **1218 × *.tmin files** — Minimum monthly temperatures  
-4. **1218 × *.tavg files** — Average monthly temperatures  
+2. **1218 × .tmax files** — Maximum monthly temperatures  
+3. **1218 × .tmin files** — Minimum monthly temperatures  
+4. **1218 × .tavg files** — Average monthly temperatures  
 
 ### Database Schema (ClimateUSHCN.db)
 
