@@ -36,11 +36,11 @@ The data downloaded from USHCN is contained in the USHCN folder. The database is
 
 Those two steps come into play later if you want to update the database to the more recent versions of the data. USHCN updates the data monthly.
 
-![alt](images/Climate Folder.png)
+![alt](<images/Climate Folder.png>)
 
 The highlighted `USHCN` folder is where the files are that were downloaded from the website. Entering a search string of `.raw.tmax` will show you all of the maximum data file located in the directory tree:
 
-![alt](images/Search for TMAX.png)
+![alt](<images/Search for TMAX.png>)
 
 The bottom left corner of the File Explorer shows the total files located are 1,218. There are the same number of files for minimum data (TMIN), and average data (TAVG). 
 
@@ -48,7 +48,7 @@ The bottom left corner of the File Explorer shows the total files located are 1,
 
 Executing the ImportUSHCN command script with no parameters will display some usage information:
 
-![alt](images/ImportUSHCN Usage.png)
+![alt](<images/ImportUSHCN Usage.png>)
 
 If the command prompt is open in the climate folder (C:\Users\wtblo\Downloads\Climate), the pathname can be a period to indicate the current folder. If the stations text file exists in that folder in its original name of `"ushcn-v2.5-stations.txt"`, it is not required to be entered.
 
