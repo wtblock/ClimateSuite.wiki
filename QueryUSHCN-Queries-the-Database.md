@@ -78,7 +78,7 @@ For example, a user can type:
 
 `QueryUSHCN "annual maximums in Texas from 1950 to 2000"`
 
-QueryUSHCN parses this sentence, identifies the relevant table (`Years`), determines the measurement type (`TMAX`), applies the state filter (`TX`), and constructs the SQL automatically. The user never sees the SQL, and does not need to understand the database schema to retrieve useful information.
+QueryUSHCN parses this sentence, identifies the relevant table (`Years`), determines the measurement type (`TMAX`), applies the state filter (`TX`), and constructs the SQL automatically. The user never sees the SQL and does not need to understand the database schema to retrieve useful information.
 
 Natural‑language queries are flexible. They can reference states, stations, years, months, thresholds, QC vs non‑QC comparisons, and many other concepts. The goal is to make the USHCN data accessible to anyone, regardless of their familiarity with SQL or relational databases.
 
@@ -111,3 +111,11 @@ The station shows up three times, once for each of the data types, but we are in
 ![](<images/USH00419532 Decade 3.png>)
 
 The first year of recorded data for this station was 1897 so the beginning of the third decade is 1917, and the ten years of that decade are highlighted. Our query generated this exact data. From a quality control perspective, this validates the original source data can be regenerated from the database.
+
+### A Video Demonstration
+
+This is a short video demonstrating the use of QueryUSHCN:
+
+[![[Video Thumbnail](https://youtu.be/IRULN9CUfcc)](https://img.youtube.com/vi/IRULN9CUfcc/0.jpg)](https://youtu.be/IRULN9CUfcc)
+
+---
