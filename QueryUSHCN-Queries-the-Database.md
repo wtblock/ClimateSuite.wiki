@@ -116,6 +116,6 @@ The first year of recorded data for this station was 1897 so the beginning of th
 
 This is a short video demonstrating the use of QueryUSHCN:
 
-[![[Video Thumbnail](https://youtu.be/IRULN9CUfcc)](https://img.youtube.com/vi/IRULN9CUfcc/0.jpg)](https://youtu.be/IRULN9CUfcc)
+[![https://youtu.be/IRULN9CUfcc](https://img.youtube.com/vi/IRULN9CUfcc/0.jpg)](https://youtu.be/IRULN9CUfcc)
 
 ---
