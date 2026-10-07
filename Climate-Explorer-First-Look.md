@@ -18,7 +18,7 @@ The application is highly customizable to the point of rearranging the toolbar a
 
 I am running on a 4K monitor, so the toolbar looks tiny on my screen. To make it more readable, I add text labels and double the size of the icons. This is a zoom in on the initial toolbar:
 
-![](<Climate Explorer Toolbar Initial.png>)
+![](<images/Climate Explorer Toolbar Initial.png>)
 
 When you click on the down arrow on the right edge of the toolbar, the `Add or Remove Buttons` menu item is displayed. If you click on that menu item's down arrow, a submenu pops up:
 
@@ -31,11 +31,11 @@ If you click on `Customize...` the Customize Dialog is displayed:
 
 Since we are interested in modifying the toolbar, click on the `Toolbars` tab:
 
-![](<Customize Toolbars.png>)
+![](<images/Customize Toolbars.png>)
 
 After selecting `Standard` and checking `Show text labels`, the toolbar looks like this:
 
-![](<Climate Explorer Toolbar Text.png>)
+![](<images/Climate Explorer Toolbar Text.png>)
 
 That may be all you need, but if you would like the toolbar to be larger, click on the options tab to see this:
 
@@ -45,7 +45,7 @@ To double the size of the toolbar icons, check `Large Icons` and press the `Clos
 
 At this point the toolbar looks like my current toolbar:
 
-![](<Climate Explorer Toolbar Current.png>)
+![](<images/Climate Explorer Toolbar Current.png>)
 
 One advantage of illustrating this is that the toolbar is a preview into what will be discussed in the following pages. The toolbar icons represent actions that will be described in those sections.
 
@@ -82,7 +82,7 @@ There is a `push pin` in the upper right corner of the panels called the `Auto H
 
 Autohiding the panels gives the document / view all of the window's space and when the panel is needed, the user hovers the mouse arrow over one of the tabs to `unfold` the panel:
 
-![](<Hidden and Unfolded Panel.png>)
+![](<images/Hidden and Unfolded Panel.png>)
 
 ### Retro Application Looks
 
