@@ -88,7 +88,7 @@ Autohiding the panels gives the document / view all of the window's space and wh
 
 Under the `View` menu item on the menu bar is an `Application Look` menu item. Climate Explorer brings back some retro looks with this option and it is one of the other differences you may see in my screen shots or videos:
 
-![](images/Retro Application Looks.png)
+![](<images/Retro Application Looks.png>)
 
 ### Video Demonstration
 
