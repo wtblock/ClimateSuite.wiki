@@ -115,3 +115,108 @@ Year   Temperature
 
 ![](<images/Text Tab of Output Panel.png>)
 
+The `CSV` tab contains the same information formatted as `Comma Separated Value` for easy import into other applications like Excel. Right clicking on these panels presents a context menu that allows the user to copy the contents of the panel out. In the case of the `SQL` panel, if you hold down the shift key while copying the data, it will copy the data as a single line of text that can easily be used with the QueryUSHCN command line application:
+
+ ![](<images/CSV Tab of Output Panel.png>)
+
+#### Query Properties
+
+These properties are an interactive method of creating SQL queries without the need to understand SQL. 
+
+##### Pure
+
+The `Pure` property defaults to true and its effect is the highlighted line in the SQL image above:
+
+> AND y.ValidReadings = 12
+
+The query engine automatically discards all quality control flagged data and data marked as estimated. The `Pure` property also adds that the only data used is when all of the months of the year are read. If the `Pure` is set to false, that line of SQL is removed.
+
+##### Scope
+
+The `Scope` of the query can be one of the following:
+
+* National — all of the active climate stations in the continental United States.
+* State — individual states are plotted.
+* Location — a specific station is plotted.
+
+When the `Scope` is set to `State`, a `State` property is exposed:
+
+![](<images/State Scope.png>)
+
+With the `Scope` set to `State` and the `State` set to `KS` (Kansas), executing the query (pressing the execute button on the toolbar), generates the following graph:
+
+![](<images/Kansas Maximum Temperatures.png>)
+
+The plot looks very similar to the national plot, and the SQL had a single line added:
+
+![](<images/SQL Tab of Output Panel for Kansas.png>)
+
+When the `Scope` is set to `Location`, all of the locations in the selected state will be in the `Location` dropdown control:
+
+![](<images/Location Scope.png>)
+
+Executing the query with the Columbus `Location` selected generates the following graph:
+
+![](<images/Columbus Kansas Maximum Temperatures.png>)
+
+Again, the plot looks similar to both the `National` and `State` scopes. The change to the `SQL` is highlighted below:
+
+![](<images/SQL Tab of Output Panel for Columbus Kansas.png>)
+
+##### Starting and Ending Year
+
+These properties do not need any explanation; they just limit the range of years to be included in the graph.
+
+##### Subtype
+
+The `Subtype` property provides choice of the measurement type of information being graphed:
+
+* **Maximum** — monthly mean maximum temperature.
+* **Minimum** — monthly mean minimum temperature
+* **Average** — average monthly temperature (tmax + tmin)/2
+* **Threshold** — percent of readings above a threshold temperature
+* **Stations** — active stations over time
+
+All of the previous graphs were done with `Maximum` `Subtype`, so with the `Scope` set back to `National` and the `Subtype` set to `Minimum` the plot looks like this:
+
+![](<images/National Minimum Temperatures.png>)
+
+The colors have changed from red to blue by default but can be changed in the `Graph Properties` if desired. _Notice the green trend line showing a steep drop in temperatures over the last 25 years_. The `SQL` changed to this:
+
+```
+SELECT y.Year, AVG(y.MinValue) AS RawValue
+FROM Years y
+JOIN Stations s ON y.StationID = s.StationID
+**WHERE y.MeasurementType = 2**
+  **AND y.MinValue <> -9999**
+  AND y.Year >= 1900
+  AND y.Year <= 2025
+  AND y.ValidReadings = 12
+GROUP BY y.Year
+ORDER BY y.Year;
+```
+
+where `MeasurementType` changed from 1 (maximum) to 2 (minimum) and testing `MinValue` instead of `MaxValue`.
+
+Doing the same thing with the `Subtype` set to `Average` results in the following graph:
+
+![](<images/National Average Temperatures.png>)
+
+The color scheme has changed to purple by default, but again the user can override this in the `Graph Properties`. The `SQL` changed to this:
+
+```
+SELECT y.Year, AVG(y.AvgValue) AS RawValue
+FROM Years y
+JOIN Stations s ON y.StationID = s.StationID
+**WHERE y.MeasurementType = 3**
+  **AND y.AvgValue <> -9999**
+  AND y.Year >= 1900
+  AND y.Year <= 2025
+  AND y.ValidReadings = 12
+GROUP BY y.Year
+ORDER BY y.Year;
+```
+
+Where `MeasurementType` has changed to 3 (average) the test for missing data (-9999) is done against `AvgValue` instead of `MaxValue`. 
+
+
