@@ -89,7 +89,7 @@ ORDER BY y.Year;
 
 As seen in the `SQL` tab of the Output panel:
 
-![](<images/SQL Tab of Output Panel.png)
+![](<images/SQL Tab of Output Panel.png>)
 
 The `Text` tab of the output window displays the table of information retrieved from the database:
 
