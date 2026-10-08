@@ -115,6 +115,8 @@ Year   Temperature
 
 ![](<images/Text Tab of Output Panel.png>)
 
+The `Text` can help you find specific values like what was spike in temperature in the 1930s. As you can see, the highest temperatures were recorded in 1936 also known as the "dust bowl."
+
 The `CSV` tab contains the same information formatted as `Comma Separated Value` for easy import into other applications like Excel. Right clicking on these panels presents a context menu that allows the user to copy the contents of the panel out. In the case of the `SQL` panel, if you hold down the shift key while copying the data, it will copy the data as a single line of text that can easily be used with the QueryUSHCN command line application:
 
  ![](<images/CSV Tab of Output Panel.png>)
@@ -249,11 +251,40 @@ The query returns one row per year. For each year, it computes the percentage of
 
 - `m.Year` — Groups results by year.
 
-- Numerator: Counts how many station‑month records in that year meet or exceed the threshold (3222 = 32.22°C = 90°F). SUM(CASE WHEN m.CentigradeRaw >= 3222 THEN 1 ELSE 0 END)
+- Numerator:
+  Counts how many station‑month records in that year meet or exceed the threshold
+  (3222 = 32.22°C = 90°F).
 
-- Denominator: Counts all valid station‑month temperature records for that year. SUM(CASE WHEN m.CentigradeRaw > -9000 THEN 1 ELSE 0 END)
+  SUM(CASE WHEN m.CentigradeRaw >= 3222 THEN 1 ELSE 0 END)
 
-- Percentage: 100.0 * (Numerator / Denominator)
+- Denominator:
+  Counts all valid station‑month temperature records for that year.
+
+  SUM(CASE WHEN m.CentigradeRaw > -9000 THEN 1 ELSE 0 END)
+
+- Percentage:
+  100.0 * (Numerator / Denominator)
 
 This produces a time series showing, for each year, the fraction of all valid station‑month temperature measurements that were at or above the chosen threshold.
+
+Finally, the `Stations` subtype simply plots the active stations over time:
+
+![](<images/Stations Subtype.png>)
+
+This graph shows how the number of stations grew to a maximum of 1218 stations (1957) and continues to decline to this day. Here is the `SQL`:
+
+```
+SELECT m.Year,
+       COUNT(DISTINCT m.StationID) AS ActiveStations
+FROM Months m
+WHERE m.CentigradeRaw > -9000
+  AND m.Year >= 1900
+  AND m.Year <= 2025
+GROUP BY m.Year
+ORDER BY m.Year;
+```
+
+When you scroll the `Output Text` tab, you can see the one and only year where the number of stations was 1218:
+
+![](<images/Active Stations Output Text.png>)
 
