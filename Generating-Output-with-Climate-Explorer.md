@@ -187,8 +187,8 @@ The colors have changed from red to blue by default but can be changed in the `G
 SELECT y.Year, AVG(y.MinValue) AS RawValue
 FROM Years y
 JOIN Stations s ON y.StationID = s.StationID
-**WHERE y.MeasurementType = 2**
-  **AND y.MinValue <> -9999**
+WHERE y.MeasurementType = 2
+  AND y.MinValue <> -9999
   AND y.Year >= 1900
   AND y.Year <= 2025
   AND y.ValidReadings = 12
@@ -208,8 +208,8 @@ The color scheme has changed to purple by default, but again the user can overri
 SELECT y.Year, AVG(y.AvgValue) AS RawValue
 FROM Years y
 JOIN Stations s ON y.StationID = s.StationID
-**WHERE y.MeasurementType = 3**
-  **AND y.AvgValue <> -9999**
+WHERE y.MeasurementType = 3
+  AND y.AvgValue <> -9999
   AND y.Year >= 1900
   AND y.Year <= 2025
   AND y.ValidReadings = 12
@@ -219,4 +219,41 @@ ORDER BY y.Year;
 
 Where `MeasurementType` has changed to 3 (average) the test for missing data (-9999) is done against `AvgValue` instead of `MaxValue`. 
 
+When the `Subtype` is set to `Threshold`, the `Threshold` dropdown is populated with choices (based in the `Units Render Property`):
+
+![](<images/Threshold Subtype.png>)
+
+The plot looks similar to the `Maximum` `Scope` plot:
+
+![](<images/National 90 Degree Threshold Temperatures.png>)
+
+The `SQL` is a little more complex and is the first one that uses the Months table instead of the Years table:
+
+```
+SELECT m.Year,
+       100.0 * SUM(CASE WHEN m.CentigradeRaw >= 3222 THEN 1 ELSE 0 END)
+             / SUM(CASE WHEN m.CentigradeRaw > -9000 THEN 1 ELSE 0 END) AS Percent
+FROM Months m
+JOIN Stations s ON m.StationID = s.StationID
+WHERE m.MeasurementType = 1
+  AND m.CentigradeRaw > -9000
+  AND m.Year >= 1900
+  AND m.Year <= 2025
+AND m.DMFLAG != 'E' 
+AND m.QCFLAG = ' ' 
+GROUP BY m.Year
+ORDER BY m.Year;
+```
+
+The query returns one row per year. For each year, it computes the percentage of all valid station‑month temperature records that meet or exceed the threshold (e.g., 90°F).
+
+- `m.Year` — Groups results by year.
+
+- Numerator: Counts how many station‑month records in that year meet or exceed the threshold (3222 = 32.22°C = 90°F). SUM(CASE WHEN m.CentigradeRaw >= 3222 THEN 1 ELSE 0 END)
+
+- Denominator: Counts all valid station‑month temperature records for that year. SUM(CASE WHEN m.CentigradeRaw > -9000 THEN 1 ELSE 0 END)
+
+- Percentage: 100.0 * (Numerator / Denominator)
+
+This produces a time series showing, for each year, the fraction of all valid station‑month temperature measurements that were at or above the chosen threshold.
 
