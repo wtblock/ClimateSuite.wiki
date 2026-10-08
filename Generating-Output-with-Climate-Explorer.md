@@ -20,7 +20,7 @@ Climate Explorer is designed to output four different types of information contr
 1. **Plot** — plots the result of a database query.
 2. **Image** — displays an external image (JPEG, PNG, etc.).
 3. **Map** — displays a map associated with climate stations.
-3. **MD* — imports markdown files to allow for descriptions of the above.
+3. **MD** — imports markdown files to allow for descriptions of the above.
 
 ![](<images/Climate Explorer Output Types.png>)
 
@@ -28,7 +28,7 @@ Climate Explorer is designed to output four different types of information contr
 
 This is a Boolean value that enables the output title to be displayed on the Table of Contents page. 
 
-![](<In Table of Contents Property.png>)
+![](<images/In Table of Contents Property.png>)
 
 #### Content Title
 
