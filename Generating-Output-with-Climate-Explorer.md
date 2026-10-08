@@ -113,7 +113,7 @@ Year   Temperature
 2025        88.020
 ```
 
-![](<images/Text Tab of Output Panel.png>)
+![](<images/Text Tab of Output Panel 1936.png>)
 
 The `Text` can help you find specific values like what was spike in temperature in the 1930s. As you can see, the highest temperatures were recorded in 1936 also known as the "dust bowl."
 
