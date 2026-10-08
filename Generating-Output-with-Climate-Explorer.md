@@ -58,8 +58,8 @@ The `Export` icon on the toolbar will output pages as images in a book folder. U
 
 ![](<images/Layout Rotations.png>)
 
-### Output
-
+## Output
+### Plot
 The primary function of Climate Explorer is to generate output and as the name implies, plotting climate data is at the top of that list. Plot properties are controlled by three other sets of properties:
 
 1. **Query Properties** — the properties that generate the SQL query to pull data from the database.
@@ -133,7 +133,7 @@ The `Pure` property defaults to true and its effect is the highlighted line in t
 
 The query engine automatically discards all quality control flagged data and data marked as estimated. The `Pure` property also adds that the only data used is when all of the months of the year are read. If the `Pure` is set to false, that line of SQL is removed.
 
-##### Scope
+#### Scope
 
 The `Scope` of the query can be one of the following:
 
@@ -287,4 +287,12 @@ ORDER BY m.Year;
 When you scroll the `Output Text` tab, you can see the one and only year where the number of stations was 1218:
 
 ![](<images/Active Stations Output Text.png>)
+
+## Map
+
+When you switch the `Output` from `Plot` to `Map`, the number of properties in the property panel are greatly reduced. There is only one `Query Property` which is the `Scope` because the only thing maps need from the database are GPS coordinates:
+
+![](<images/Map Properties.png>)
+
+
 
