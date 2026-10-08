@@ -286,7 +286,7 @@ ORDER BY m.Year;
 
 When you scroll the `Output Text` tab, you can see the one and only year where the number of stations was 1218:
 
-![](<images/Text Tab of Output Panel 1936.png>)
+![](<images/Active Stations Output Text.png>)
 
 ## Map
 
