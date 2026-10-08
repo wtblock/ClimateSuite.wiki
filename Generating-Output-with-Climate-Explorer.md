@@ -50,7 +50,7 @@ Climate Explorer is page oriented such that everything done is relative to a spe
 
 The aspect ratio affects outputs differently. 
 
-* Plot and Maps — are always have a landscape aspect, so they will draw horizontally in Half layouts, and will rotate in the other layouts. The rotation depends on the page number. Odd pages (right side of book) force counterclockwise rotation to keep the base of the image on the outside border of the book. Even pages do the opposide.
+* Plot and Maps — are always have a landscape aspect, so they will draw horizontally in Half layouts, and will rotate in the other layouts. The rotation depends on the page number. Odd pages (right side of book) force counterclockwise rotation to keep the base of the image on the outside border of the book. Even pages do the opposite.
 * Images — the aspect of an image is unknown until it is rendered, and rotation happens when the result is to use the maximum space allotted to the layout. Direction of rotation follows the same rules as plots and maps.
 * Markdown — is always rendered top to bottom regardless of the layout.
 
@@ -58,5 +58,60 @@ The `Export` icon on the toolbar will output pages as images in a book folder. U
 
 ![](<images/Layout Rotations.png>)
 
+### Output
 
+The primary function of Climate Explorer is to generate output and as the name implies, plotting climate data is at the top of that list. Plot properties are controlled by three other sets of properties:
+
+1. **Query Properties** — the properties that generate the SQL query to pull data from the database.
+2. **Graph Properties** — the properties that control the formatting of the generated graph.
+3. **Trending Properties** — ability to enable up to three trend line graphs (least squares calculation) and to define their formatting.
+
+The last two are obvious when using the application. Line styles, colors, font sizes, and axis labels do not require any explanation. When running the application and changing these setting and getting immediate feedback is the best teacher. 
+
+`Query Properties` are the heart of the application because they are how the user instructs the application what information to pull from the database to be plotted. If no properties are changed, the default is to generate a graph of the national maximum temperature from 1900 to 2025:
+
+![](<images/National Maximum Temperatures.png>)
+
+That generates the following SQL query:
+
+```
+SELECT y.Year, AVG(y.MaxValue) AS RawValue
+FROM Years y
+JOIN Stations s ON y.StationID = s.StationID
+WHERE y.MeasurementType = 1
+  AND y.MaxValue <> -9999
+  AND y.Year >= 1900
+  AND y.Year <= 2025
+  AND y.ValidReadings = 12
+GROUP BY y.Year
+ORDER BY y.Year;
+```
+
+As seen in the `SQL` tab of the Output panel:
+
+![](<images/SQL Tab of Output Panel.png)
+
+The `Text` tab of the output window displays the table of information retrieved from the database:
+
+```
+Year   Temperature
+                   degF
+---------------------------
+1900        88.831
+1901        91.384
+1902        87.070
+1903        86.019
+1904        85.108
+1905        86.701
+1906        86.757
+1907        86.423
+1908        87.238
+1909        87.816
+1910        88.391
+...
+2024        87.926
+2025        88.020
+```
+
+![](<images/Text Tab of Output Panel.png>)
 
