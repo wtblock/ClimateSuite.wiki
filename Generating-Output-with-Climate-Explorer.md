@@ -288,7 +288,7 @@ When you scroll the `Output Text` tab, you can see the one and only year where t
 
 ![](<images/Active Stations Output Text.png>)
 
-## Map
+## Map Output
 
 When you switch the `Output` from `Plot` to `Map`, the number of properties in the property panel are greatly reduced. There is only one `Query Property` which is the `Scope` because the only thing maps need from the database are GPS coordinates:
 
@@ -349,4 +349,141 @@ If the user selects the `Bing Map` entry, a web page is launched centered on the
 If the user selects the `Google Map` entry, a web page is launched centered on the same map:
 
 ![](<images/Google Map of Columbus KS Station.png>)
+
+## Image Output
+
+With `Output` set to `Image`, a new `Render Properties` property called `Select an Image` shows up. There are three dots on the right side of the property and when the user clicks on them, an `Open` dialog is displayed to allow the user to select an image. There is an `Images` folder in the Climate workspace and all images used in the document should be hosted in that folder. 
+
+Using images is somewhat outdated because `MD` (markdown) `Output` has the ability to contain images and text to document the image.
+
+## MD (Markdown) Output
+
+**Markdown** is a lightweight markup language that lets you format text using simple, readable symbols. It’s designed so that plain text looks clean on its own, while also converting into structured HTML for websites, documentation, and wikis. You can add headings, lists, links, code blocks, and emphasis without needing complex tags.
+
+Climate Explorer uses a subset of the syntax with more functionality coming in the future. It works like `Image` output except instead of a `Select an Image` property, there is a `Select a Markdown` property. There is also a Markdown folder in the Climate workspace where markdown files should be kept. The extension for markdown files is `MD`. 
+
+The following are some simple examples:
+
+### Example 1 Markdown Unformatted
+
+```
+# Heading Level 1
+This is a paragraph under an H1 heading. It should have extra spacing above and below.
+
+## Heading Level 2
+This is a paragraph under an H2 heading. It should be slightly smaller and spaced correctly.
+
+### Heading Level 3
+Paragraph under H3. This heading should be smaller than H2.
+
+#### Heading Level 4
+Paragraph under H4. Smaller still.
+
+##### Heading Level 5
+Paragraph under H5.
+
+###### Heading Level 6
+Paragraph under H6.
+
+---
+
+###### Paragraph and Line Wrapping Test
+This paragraph contains enough text to force line wrapping inside the renderer. The goal is to verify that wrapped lines align correctly, maintain indentation, and do not overlap vertically.
+
+---
+
+###### Inline Formatting Test
+Normal text with **bold**, *italic*, and **_bold italic_** formatting.
+
+Inline code test: `int x = 42;`
+
+Unicode test: café naïve résumé coöperate — and some extended characters: α β γ δ Ω π 漢字.
+
+---
+
+```
+
+### Example 1 Rendered by Climate Explorer
+
+Here is the page Climate Explorer rendered of the above example:
+
+![](<images/page_004.jpg>)
+
+### Example 2 Markdown Unformatted
+
+```
+# Blockquote Test
+> This is a simple blockquote.
+> It spans multiple lines.
+>
+> > Nested blockquote level 2.
+> >
+> > > Nested blockquote level 3.
+
+Now is the time...
+
+# Ordered List Test
+1. First item
+2. Second item
+3. Third item with a longer line that should wrap and maintain correct indentation.
+
+For all good men...
+
+# Unordered List Test
+- Item A
+- Item B
+  - Nested item B.1
+  - Nested item B.2
+- Item C
+
+To come to the aid of their party.
+```
+
+### Example 2 Rendered by Climate Explorer
+
+![](<images/page_005.jpg>)
+
+### Example 3 Markdown Unformatted
+
+```
+##### CO₂ and Global Greening
+
+Satellite observations over the past several decades show a remarkable trend: the Earth has become greener. Vegetation has expanded across multiple continents. Leaf area has increased. Growing seasons have lengthened in some regions. This phenomenon, known as global greening, is largely attributed to increased CO₂ levels.
+
+Higher CO₂ improves plant water efficiency, allowing vegetation to thrive in areas that were previously too dry. This greening effect is one of the most direct, measurable consequences of rising CO₂ — and it is beneficial.
+
+![Alt text](.\images\Impact of CO2 fertilization.jpg)
+
+Satellite data show an 11% increase in global vegetation — a direct consequence of CO₂ fertilization.
+
+> Geophysical Research Letters Volume 40, Issue 12 p. 3031-3035 Regular Article Impact of CO2 fertilization on maximum foliage cover across the globe's warm, arid environments Randall J. Donohue, Michael L. Roderick, Tim R. McVicar, Graham D. Farquhar.
+
+##### The Paradox of Calling CO₂ a Pollutant
+
+In 2009, CO₂ was legally classified as a pollutant for regulatory purposes. This classification was based on its potential climate influence, not on toxicity. CO₂ is not poisonous at atmospheric levels. It does not contaminate water or soil. It does not harm human health at the concentrations found outdoors.
+
+Calling CO₂ a pollutant creates a contradiction:
+
+- In biology, CO₂ is essential.  
+- In agriculture, CO₂ is beneficial.  
+- In physics, CO₂ is one factor among many.  
+- In law and politics, CO₂ is treated as harmful.  
+
+This contradiction does not resolve itself through rhetoric. It must be addressed through evidence. The next image reveals an important insight: plants become more efficient in their use of water when CO₂ concentrations are higher. In such conditions, they require fewer “breathing holes,” known as stomata. For each molecule of CO₂ a plant absorbs, it loses around 100 times more water molecules (photorespiration). This conclusion is drawn simply by examining stomata under a microscope and comparing plants grown in elevated CO₂ levels with those grown in lower concentrations.
+```
+
+### Example 3 Rendered by Climate Explorer
+
+![](<images/page_006.jpg>)
+
+## Output Summary
+
+Climate Explorer supports four output modes, each controlling how a page is rendered in the final document:
+
+- **Plot** — Runs a SQL query and generates a graph (maximum, minimum, average, thresholds, stations, etc.) using the plotting engine.
+- **Image** — Inserts a user‑selected bitmap (PNG/JPG) directly into the document at the chosen layout size.
+- **Map** — Renders a geographic station map using the mapping subsystem, supporting full, half, or quarter‑page layouts.
+- **MD** — Renders a Markdown file as a styled document page, allowing narrative text, headings, and mixed content.
+
+These four modes define how each page in a Climate Explorer document is produced and displayed.
 
