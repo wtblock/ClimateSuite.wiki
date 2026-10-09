@@ -294,5 +294,59 @@ When you switch the `Output` from `Plot` to `Map`, the number of properties in t
 
 ![](<images/Map Properties.png>)
 
+### National Map
 
+With the `Scope` set to `National`, after clicking the `Execute` button on the toolbar, a national map is generated:
+
+![](<images/Climate Map National.png>)
+
+The generation of a map requires an internet connection because the information for the maps is coming from `https://www.openstreetmap.org/`. For this reason, there may be time delays for the map to be rendered. After the map renders, the map properties are updated to the center of the map:
+
+![](<images/Map Properties GPS.png>)
+
+The stations are color coded:
+
+* **Red** — active stations (hot)
+* **Blue** — inactive stations (cold)
+
+The GPS coordinates are for the center of all the stations on the map. The `Map Zoom` property of zero means the renderer used the default for a national map (6). If I click on the map to select it, change the `Map Zoom` to 10, the `Placement` to `Replace`, and `Execute`, the map will be rendered at the new zoom level:
+
+![](<images/Climate Map National 10.png>)
+
+At that zoom level, the city of Tulsa, OK is visible towards the bottom of the map.
+
+Ideally the map will be rendered best when it is rendered with the `Map Zoom` set to zero.
+
+### State Map
+
+Changing the `Scope` to `State`, `Placement` to `Append`, picking a state postal code in the `State` dropdown control, and executing will generate a state map. In the following, I chose KS (Kansas):
+
+ ![](<images/Climate Map State of KS.png>)
+
+The stations located towards the upper right are near Kansas City.
+
+### Location Map
+
+Changing the `Scope` to `Location` enables the `Location` property which will dropdown to reveal all of the stations in Kansas. An alternative approach is to move the mouse arrow over a station and click on it. In the following image, I clicked on the active station at the bottom right which is Columbus, KS:
+
+![](<images/Climate Map Station COLUMBUS in KS.png>)
+
+### Map Context Menu
+
+Selecting a map and right clicking on it will display a context menu:
+
+![](<images/Map Context Menu.png>)
+
+As you can see, there are two options enabled:
+
+* Bing Map
+* Google Map
+
+If the user selects the `Bing Map` entry, a web page is launched centered on the same map:
+
+![](<images/Bing Map of Columbus KS Station.png>)
+
+If the user selects the `Google Map` entry, a web page is launched centered on the same map:
+
+![](<images/Google Map of Columbus KS Station.png>)
 
