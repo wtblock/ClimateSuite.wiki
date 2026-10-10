@@ -487,3 +487,8 @@ Climate Explorer supports four output modes, each controlling how a page is rend
 
 These four modes define how each page in a Climate Explorer document is produced and displayed.
 
+## Video Demonstration
+
+Here is a short video that illustrates some of the above information:
+
+[![https://youtu.be/W132e5UCzoA](https://img.youtube.com/vi/W132e5UCzoA/0.jpg)](https://youtu.be/W132e5UCzoA)
