@@ -4,6 +4,8 @@ The Climate Explorer is highly customizable and the way my screen shots or video
 
 ![](<images/Current Climate Explorer.png>)
 
+> Note: The rulers are a recent addition and the Export Properties starting with `Page Width (inches)` through `Gutter (inches)` were also recently added. These changes were made to make it easier to create Kindle book other than letter size paperback books.
+
 To return to the way Climate Explorer first looks, I went into the Windows Registry and renamed the ClimateExplorer entry to ClimateExplorerOrg which effectively removes all of my personal settings. If you are not familiar with the Windows Registry, I do not recommend doing this, my purpose here is strictly for demonstration purposes:
 
 ![](<images/Climate Explorer Registry.png>)
