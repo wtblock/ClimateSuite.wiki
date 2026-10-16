@@ -3,6 +3,8 @@
 The **Climate Suite** consists of three applications and one shared library.  
 Together they provide a complete workflow for importing, validating, querying, analyzing, and visualizing United States Historical Climatology Network (USHCN) data.
 
+[![](https://img.youtube.com/vi/AdCsyUhw8uc/0.jpg)](https://www.youtube.com/playlist?list=PLXGDSAyt3RAc)
+
 ---
 
 ## A. ImportUSHCN  
